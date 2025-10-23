@@ -1,0 +1,61 @@
+<h2> Form {{ product.id > 0 ? 'Edit' : 'Add'}} Product</h2>
+
+
+<form (ngSubmit)="onSubmit(productForm)"  #productForm="ngForm">
+    <div>
+        <input class="form-control my-2"
+        placeholder="Name"
+        name="name"
+        #name="ngModel"
+        required
+        minlength="2"
+        [(ngModel)]="product.name">
+        @if(name.invalid && (name.dirty || name.touched)){
+            <div class="text-danger">
+                @if(name.errors?.['required']){
+                    El nombre es requerido.
+                } @else if(name.errors?.['minlength']){
+                    El nombre debe tener al menos 2 caracteres.
+                }
+            </div>
+        }
+        
+    </div>
+     <div>
+        <input class="form-control my-2"
+        placeholder="Description"
+        name="description"
+        #description="ngModel"
+        required
+        [(ngModel)]="product.description">
+    </div>
+    @if(description.invalid && (description.dirty || description.touched)){
+            <div class="text-danger">
+                @if(description.errors?.['required']){
+                    La descripción es requerida.
+                }
+            </div>
+        }
+    <div>
+        <input class="form-control my-2"
+        type="number"
+        placeholder="Price"
+        name="ngModel"
+        required
+        min="10"
+        #price="ngModel"
+        [(ngModel)]="product.price">
+    </div>
+    @if(price.invalid && (price.dirty || price.touched)){
+            <div class="text-danger">
+                @if(price.errors?.['required']){
+                    El precio es requerido.
+                } @else if(price.errors?.['min']){
+                    El precio debe ser mayor a 10 .
+                }
+            </div>
+        }
+    <div>
+        <button type="submit" class=" btn btn-primary my-2" [disabled]="productForm.invalid"> {{ product.id > 0 ? 'Edit' : 'Add'}} </button>
+    </div>
+</form>

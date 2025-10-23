@@ -1,0 +1,11 @@
+<div class="container py-4">
+  <div class="row">
+    <div class="col">
+      <product-form (addProductEvent)="addProduct($event)" [product]="productSelected"></product-form>
+    </div>
+    <div class="col">
+      <table-products [products]="products" (deleteProductEvent)="onDeleteProduct($event)" (updateProductEvent)="onUpdateProduct($event)"></table-products>
+    </div>
+  </div>
+</div>
+
